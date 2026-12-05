@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二维码立牌（A5 打印）</title>
+<style>
+:root{--paper:#F2ECDF;--ink:#24211D;--ink-2:#5E584F;--ink-3:#8A8275;--line:#CDC1A9;--red:#A3302A;
+  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --sans:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#d9d4ca;font-family:var(--sans);color:var(--ink)}
+.bar{max-width:760px;margin:0 auto;padding:20px 16px 8px}
+.bar h1{font-size:18px;margin-bottom:6px}
+.bar p{font-size:13px;color:var(--ink-2);line-height:1.7}
+.row{display:flex;gap:8px;margin:12px 0 6px;flex-wrap:wrap}
+.row input[type=url]{flex:1;min-width:240px;font:15px var(--sans);padding:9px 12px;border:1px solid #b9b0a0;border-radius:8px;background:#fff}
+.row button{font:15px var(--sans);padding:9px 18px;border:0;border-radius:8px;background:var(--red);color:#fff;cursor:pointer}
+.row label{font-size:13px;display:flex;align-items:center;gap:6px;color:var(--ink-2)}
+.warn{font-size:13px;color:var(--red);min-height:1.4em}
+.stage{padding:16px 0 40px;display:flex;justify-content:center;overflow:auto}
+
+/* A5：148 × 210 mm */
+.card{width:148mm;height:210mm;background:var(--paper);position:relative;padding:12mm 12mm 10mm;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.2);overflow:hidden}
+.card .site{font-size:9.5pt;letter-spacing:.12em;color:var(--ink-2)}
+.card .seal{position:absolute;right:12mm;top:11mm;writing-mode:vertical-rl;font-family:var(--serif);font-size:11pt;letter-spacing:.25em;color:#fff;background:var(--red);padding:2.2mm 1.4mm;line-height:1;border-radius:1px}
+.card h2{font-family:var(--serif);font-size:30pt;line-height:1.15;margin-top:7mm;letter-spacing:.04em}
+.card .who{font-size:11pt;margin-top:2.5mm;color:var(--ink)}
+.card .who span{color:var(--ink-2)}
+.card .hook{font-family:var(--serif);font-size:11.5pt;line-height:1.7;margin-top:4mm;color:var(--ink);max-width:105mm}
+.qrbox{margin:7mm auto 0;width:72mm;height:72mm;position:relative;display:grid;place-items:center;background:#fff;padding:4mm}
+.qrbox svg{width:100%;height:100%;display:block}
+.qrbox i{position:absolute;width:7mm;height:7mm;border:0.7mm solid var(--red)}
+.qrbox i:nth-child(1){left:-2.5mm;top:-2.5mm;border-right:0;border-bottom:0}
+.qrbox i:nth-child(2){right:-2.5mm;top:-2.5mm;border-left:0;border-bottom:0}
+.qrbox i:nth-child(3){left:-2.5mm;bottom:-2.5mm;border-right:0;border-top:0}
+.qrbox i:nth-child(4){right:-2.5mm;bottom:-2.5mm;border-left:0;border-top:0}
+.qrbox .empty{font-size:10pt;color:var(--ink-3);text-align:center;line-height:1.6;border:1px dashed var(--ink-3);width:100%;height:100%;display:grid;place-items:center;padding:6mm}
+.scan{text-align:center;font-size:13pt;font-weight:600;margin-top:5mm;letter-spacing:.04em}
+.meta{text-align:center;font-size:9pt;color:var(--ink-2);margin-top:1.5mm}
+.nfc{display:flex;align-items:center;justify-content:center;gap:2mm;font-size:9pt;color:var(--ink-2);margin-top:3mm}
+.nfc svg{width:6mm;height:6mm}
+.nfc[hidden]{display:none}
+.foot{margin-top:auto;font-size:8pt;color:var(--ink-3);text-align:center;border-top:0.3mm solid var(--line);padding-top:2.5mm}
+
+@page{size:148mm 210mm;margin:0}
+@media print{
+  body{background:none}
+  .bar{display:none}
+  .stage{padding:0;display:block}
+  .card{box-shadow:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>二维码立牌 · A5（148 × 210 mm）</h1>
+  <p>1. 把上线后的网址粘到下面（也可以写进 content.js 的 PUBLIC_URL，这里会自动读取）。<br>
+     2. 点“打印”，纸张选 A5；只有 A4 纸就选 A4 并勾“适合页面/缩放到纸张”，裁掉白边即可。<br>
+     3. 拿到打印店可以覆膜，或者做成 A5 亚克力台卡。打印前先用两部手机扫一下确认能打开。</p>
+  <div class="row">
+    <input id="u" type="url" placeholder="https://你的用户名.github.io/xiaoluobotou/" autocomplete="off">
+    <button id="p" type="button">打印</button>
+    <label><input id="n" type="checkbox"> 背面贴了 NFC 标签（显示“碰一碰”提示）</label>
+  </div>
+  <div class="warn" id="w"></div>
+</div>
+
+<div class="stage">
+  <div class="card">
+    <div class="site" id="site"></div>
+    <div class="seal">白公馆</div>
+    <h2 id="title"></h2>
+    <div class="who" id="who"></div>
+    <div class="hook" id="hook"></div>
+    <div class="qrbox"><i></i><i></i><i></i><i></i><div id="qr"></div></div>
+    <div class="scan">微信 / 相机扫一扫，听他的故事</div>
+    <div class="meta">约 2 分钟 · 不用下载 App · 不收集个人信息</div>
+    <div class="nfc" id="nfc" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8.5a5 5 0 0 1 0 7M9.5 6a9 9 0 0 1 0 12M13 3.5a13 13 0 0 1 0 17"/></svg>
+      也可以把手机背面贴近立牌，碰一碰打开
+    </div>
+    <div class="foot" id="foot"></div>
+  </div>
+</div>
+
+<script src="content.js"></script>
+<script src="lib/qrcode.js"></script>
+<script>
+(function(){
+  var C = window.CONTENT || {};
+  document.getElementById("site").textContent = C.site || "";
+  document.getElementById("title").textContent = C.title || "";
+  document.getElementById("who").innerHTML = (C.person || "") + "<span> · " + (C.nick || "") + "</span>";
+  document.getElementById("hook").textContent = "八个月大进了监狱，八岁时，他是牢房之间悄悄传递消息的“小交通”。";
+  document.getElementById("foot").textContent = (C.credits && C.credits.made || "").replace(/ · 第 __ 小组/, "") + " 制作";
+
+  var u = document.getElementById("u"), qr = document.getElementById("qr"), w = document.getElementById("w"), n = document.getElementById("n");
+  var q = new URLSearchParams(location.search);
+  var saved = ""; try { saved = localStorage.getItem("hy-url") || ""; } catch (e) {}
+  u.value = q.get("u") || C.PUBLIC_URL || saved;
+  try { n.checked = localStorage.getItem("hy-nfc") === "1"; } catch (e) {}
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
+  function draw(){
+    var v = u.value.trim();
+    document.getElementById("nfc").hidden = !n.checked;
+    try { localStorage.setItem("hy-url", v); localStorage.setItem("hy-nfc", n.checked ? "1" : "0"); } catch (e) {}
+    if (!v){ qr.innerHTML = '<div class="empty">在上方填入网址后<br>这里生成二维码</div>'; w.textContent = "还没有网址：先按《00_作业怎么做》第 6 步把页面放到网上。"; return; }
+    if (!/^https?:\/\//i.test(v)) { w.textContent = "网址要以 https:// 开头。"; }
+    else if (/localhost|127\.0\.0\.1|192\.168\./.test(v)) { w.textContent = "这是本机/局域网地址，别人的手机扫了打不开。请填上线后的公网网址。"; }
+    else w.textContent = "";
+    var code = qrcode(0, "M"); code.addData(v); code.make();
+    qr.innerHTML = code.createSvgTag({ cellSize: 4, margin: 0, scalable: true, alt: "扫码打开：" + v });
+  }
+  u.addEventListener("input", draw); n.addEventListener("change", draw);
+  document.getElementById("p").addEventListener("click", function(){ window.print(); });
+  draw();
+})();
+</script>
+</body>
+</html>
