@@ -3,104 +3,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>使用说明（A4 一页）</title>
+<title>使用说明（A4 一页）· 八岁的交通员</title>
 <style>
 :root{--ink:#24211D;--ink-2:#55504a;--ink-3:#8A8275;--line:#d8cfbe;--soft:#F4EFE4;--red:#A3302A;
   --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
   --sans:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#d9d4ca;font:10pt/1.58 var(--sans);color:var(--ink)}
+body{background:#d9d4ca;font:9.4pt/1.55 var(--sans);color:var(--ink)}
 .tip{max-width:210mm;margin:16px auto 0;font-size:13px;color:var(--ink-2);padding:0 4px}
 .tip button{font:13px var(--sans);padding:6px 14px;border:0;border-radius:6px;background:var(--red);color:#fff;cursor:pointer;margin-left:8px}
-.sheet{width:210mm;height:297mm;overflow:hidden;margin:12px auto 40px;background:#fff;padding:12mm 14mm 10mm;box-shadow:0 10px 40px rgba(0,0,0,.18);display:flex;flex-direction:column}
-header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:0.6mm solid var(--ink);padding-bottom:4mm}
-header .k{font-size:9pt;letter-spacing:.14em;color:var(--red);font-weight:600}
-header h1{font-family:var(--serif);font-size:20pt;line-height:1.25;margin-top:1mm}
-header .for{font-size:9.5pt;color:var(--ink-2);margin-top:1mm}
-header .qr{width:30mm;text-align:center;font-size:7.5pt;color:var(--ink-3);flex:none;margin-left:6mm}
-header .qr svg{width:30mm;height:30mm;display:block}
-header .qr .empty{width:30mm;height:30mm;border:1px dashed var(--ink-3);display:grid;place-items:center;font-size:8pt;line-height:1.4;padding:2mm}
-.one{margin-top:3.5mm;font-size:11pt;background:var(--soft);border-radius:2mm;padding:3mm 4mm}
+.sheet{width:210mm;height:297mm;overflow:hidden;margin:12px auto 40px;background:#fff;padding:11mm 14mm 9mm;box-shadow:0 10px 40px rgba(0,0,0,.18);display:flex;flex-direction:column}
+
+header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:0.6mm solid var(--ink);padding-bottom:3mm}
+header .k{font-size:8.6pt;letter-spacing:.14em;color:var(--red);font-weight:600}
+header h1{font-family:var(--serif);font-size:19pt;line-height:1.25;margin-top:.6mm}
+header .for{font-size:9pt;color:var(--ink-2);margin-top:.8mm}
+header .qr{width:25mm;text-align:center;font-size:7.2pt;color:var(--ink-3);flex:none;margin-left:6mm;line-height:1.35}
+header .qr svg{width:25mm;height:25mm;display:block;margin-bottom:1mm}
+header .qr .empty{width:25mm;height:25mm;border:1px dashed var(--ink-3);display:grid;place-items:center;font-size:8pt;line-height:1.4;padding:2mm}
+
+.one{margin-top:3mm;font-size:10pt;background:var(--soft);border-radius:1.6mm;padding:2.2mm 4mm;line-height:1.55}
 .one b{color:var(--red)}
-h2{font-size:11pt;margin:4mm 0 1.6mm;display:flex;align-items:center;gap:2mm}
-h2 span{display:inline-grid;place-items:center;width:5.5mm;height:5.5mm;border-radius:50%;background:var(--ink);color:#fff;font-size:8.5pt}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
-.steps div{border:0.3mm solid var(--line);border-radius:2mm;padding:2.6mm 3mm;font-size:9.5pt;line-height:1.5}
-.steps b{display:block;font-size:10.5pt;margin-bottom:1mm}
-.steps svg{width:7mm;height:7mm;color:var(--red);display:block;margin-bottom:1.5mm}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
-ul{padding-left:4.5mm}
-li{margin:0.3mm 0}
-table{width:100%;border-collapse:collapse;font-size:9.4pt;line-height:1.45}
-th,td{border-bottom:0.3mm solid var(--line);padding:1.2mm 2mm;text-align:left;vertical-align:top}
+
+h2{font-size:10.6pt;margin:3.2mm 0 1.4mm;display:flex;align-items:center;gap:2mm}
+h2 span{display:inline-grid;place-items:center;width:5.2mm;height:5.2mm;border-radius:50%;background:var(--ink);color:#fff;font-size:8.2pt}
+h2 em{font-style:normal;font-weight:400;font-size:8.4pt;color:var(--ink-3);margin-left:1mm}
+
+/* ① 游客怎么用：左边三步，右边四张手机截图 */
+.use{display:grid;grid-template-columns:1fr 95mm;gap:5mm;align-items:start}
+.steps{display:flex;flex-direction:column;gap:1.8mm}
+.steps div{display:grid;grid-template-columns:6.5mm 1fr;gap:2.2mm;align-items:center;border:0.3mm solid var(--line);border-radius:1.6mm;padding:1.8mm 2.6mm;line-height:1.5}
+.steps i{font-style:normal;width:6.5mm;height:6.5mm;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:10pt}
+.steps b{font-size:10pt;margin-right:1.5mm}
+.phones{display:grid;grid-template-columns:repeat(4,1fr);gap:2.6mm}
+.phones figure{text-align:center}
+.phones img{width:100%;aspect-ratio:400/789;object-fit:cover;display:block;border:0.8mm solid #2b2724;border-radius:2.4mm;background:#eee}
+.phones figcaption{font-size:7.4pt;color:var(--ink-2);margin-top:1mm;line-height:1.35}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+ul{padding-left:4.2mm}
+li{margin:.4mm 0}
+li b{color:var(--ink)}
+.note{font-size:8.4pt;color:var(--ink-2);margin-top:1.4mm}
+
+table{width:100%;border-collapse:collapse;font-size:9pt;line-height:1.45}
+th,td{border-bottom:0.3mm solid var(--line);padding:1.1mm 2mm;text-align:left;vertical-align:top}
 th{background:var(--soft);font-weight:600}
-td:first-child{width:30%;font-weight:600}
-.note{font-size:9pt;color:var(--ink-2)}
-footer{margin-top:auto;padding-top:4mm;border-top:0.3mm solid var(--line);display:flex;justify-content:space-between;gap:6mm;font-size:9pt;color:var(--ink-2)}
+td:first-child{width:24%;font-weight:600}
+tr.key td:first-child{color:var(--red)}
+
+.backup{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.backup div{background:var(--soft);border-radius:1.6mm;padding:2.2mm 2.8mm;font-size:8.8pt;line-height:1.5}
+.backup b{display:block;font-size:9.4pt;margin-bottom:.6mm}
+
+footer{margin-top:auto;padding-top:2.6mm;border-top:0.3mm solid var(--line);display:flex;justify-content:space-between;gap:6mm;font-size:8.6pt;color:var(--ink-2);line-height:1.6}
 footer b{color:var(--ink)}
-.fill{display:inline-block;min-width:32mm;border-bottom:0.3mm solid var(--ink-3)}
+.fill{display:inline-block;min-width:34mm;border-bottom:0.3mm solid var(--ink-3)}
 @page{size:A4;margin:0}
 @media print{body{background:none}.tip{display:none}.sheet{margin:0;box-shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
-<div class="tip">A4 一页，给场馆工作人员看。二维码读取 content.js 里的 PUBLIC_URL（或立牌页里填过的网址）。<button onclick="print()">打印 / 另存为 PDF</button></div>
+<div class="tip">A4 一页，给场馆工作人员看。可以直接打印，或者另存为 PDF。<button onclick="print()">打印 / 另存为 PDF</button></div>
 
 <div class="sheet">
   <header>
     <div>
       <div class="k">使用说明 · 给场馆工作人员</div>
       <h1>《八岁的交通员》扫码听故事</h1>
-      <div class="for">白公馆旧址 · 宋振中（小萝卜头）关押处 · 立牌一块，不用电、不用网线、不用任何设备</div>
+      <div class="for">白公馆旧址 · 宋振中（小萝卜头）　一块二维码立牌，不用电，也不用任何设备</div>
     </div>
-    <div class="qr"><div id="qr"></div><div id="qrt">扫码试一下</div></div>
+    <div class="qr"><div id="qr"></div>用手机扫一下<br>先自己试试</div>
   </header>
 
-  <p class="one">游客用<b>自己的手机</b>扫立牌上的二维码，就能打开一个网页：先听一段现场录音，再往下滑看小萝卜头的故事，全程约 <b>2 分钟</b>。不用下载 App、不用登录、不收集任何个人信息。</p>
+  <p class="one">游客用<b>自己的手机</b>扫立牌上的二维码，就会打开一个讲宋振中的网页：先听一段在白公馆录的现场声，再往下滑看他的故事，大约 <b>2 分钟</b>。不用下载 App，不用登录，<b>不收集任何个人信息，也不产生任何费用</b>。</p>
 
   <h2><span>1</span>游客怎么用</h2>
-  <div class="steps">
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9V5h4M16 5h4v4M20 15v4h-4M8 19H4v-4"/><path d="M8 9h3v3H8zM13 12h3v3h-3z"/></svg><b>扫码</b>打开微信“扫一扫”或手机相机，对准立牌上的二维码。</div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg><b>听</b>页面打开后点红色的“先听现场声”，听一段在白公馆录的声音。</div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v13M7 12l5 5 5-5"/></svg><b>往下滑</b>看他的笔墨本子、他传递消息的“链路图”（可以点方框）和他的八年。</div>
+  <div class="use">
+    <div class="steps">
+      <div><i>1</i><p><b>扫码</b>微信“扫一扫”或手机相机，对准立牌上的二维码。</p></div>
+      <div><i>2</i><p><b>听</b>点红色按钮“先听现场声”，听 28 秒白公馆院子里的声音。</p></div>
+      <div><i>3</i><p><b>往下滑</b>红蓝铅笔的故事、“链路图”（方框可以点）、他的八年、今天。</p></div>
+    </div>
+    <div class="phones">
+      <figure><img src="img/说明/1_封面.jpg" alt=""><figcaption>打开后的第一屏</figcaption></figure>
+      <figure><img src="img/说明/2_现场声.jpg" alt=""><figcaption>点播放听现场声</figcaption></figure>
+      <figure><img src="img/说明/3_链路图.jpg" alt=""><figcaption>点方框看说明</figcaption></figure>
+      <figure><img src="img/说明/4_他的八年.jpg" alt=""><figcaption>他的八年</figcaption></figure>
+    </div>
   </div>
 
   <div class="two">
     <div>
-      <h2><span>2</span>立牌放在哪里</h2>
+      <h2><span>2</span>第一次摆放<em>只做一次</em></h2>
       <ul>
-        <li>放在宋振中一家关押处门口或相关展板旁，<b>不挡展品、不挡通道</b>。</li>
-        <li>二维码离地约 <b>1.1–1.3 米</b>，成人和中学生都能扫到。</li>
-        <li>避开窗户直射和顶灯反光：反光会让手机扫不出来。</li>
-        <li>如果背面贴了 NFC 标签：手机背面贴近立牌，也能直接打开（不贴也没关系）。</li>
+        <li>放在<b>宋振中铜像</b>或他的展板旁边，<b>不挡展品、不挡通道</b>。</li>
+        <li>二维码离地约 <b>1.1–1.3 米</b>，大人和孩子都扫得到。</li>
+        <li>避开阳光直射和灯光反光，有反光时手机扫不出来。</li>
+        <li>摆好后用<b>两部手机</b>（一部苹果、一部安卓）各扫一次，能打开、能听到声音就行。</li>
+        <li>背面贴了 NFC 标签的话，手机贴近也能打开。</li>
       </ul>
     </div>
     <div>
-      <h2><span>3</span>日常只需要做两件事</h2>
+      <h2><span>3</span>日常维护<em>每周一次，约 2 分钟</em></h2>
       <ul>
-        <li><b>每周用手机扫一次</b>，能打开、能听到声音就行。</li>
-        <li>二维码脏了、划花了：用干布擦；破损了联系下方制作小组<b>补做一块</b>。</li>
+        <li><b>用手机扫一次</b>：能打开、能听到声音，就说明一切正常。</li>
+        <li>二维码脏了：用<b>干的软布</b>擦干净。</li>
+        <li>立牌破损或丢了：找制作人要文件“<b>立牌_A5.pdf</b>”，拿到打印店用 A5 彩色打印再覆膜，或者做成亚克力台卡。</li>
       </ul>
-      <p class="note" style="margin-top:2mm">这块立牌不需要充电、不需要联网设备，也不会产生任何费用。</p>
+      <p class="note">重新打印的立牌，二维码和原来一样，扫到的还是同一个网页。</p>
     </div>
   </div>
 
-  <h2><span>4</span>游客问起来怎么办</h2>
+  <h2><span>4</span>遇到问题怎么办</h2>
   <table>
     <tr><th>情况</th><th>可以这样说 / 这样做</th></tr>
-    <tr><td>扫不出来</td><td>往后退一点，让二维码完整出现在取景框里；挡住反光再试。</td></tr>
-    <tr><td>打开很慢</td><td>山上信号弱时会慢一些。整个页面很小（不到 1 MB），一般等 3–5 秒就能打开。</td></tr>
-    <tr><td>没有声音</td><td>把手机音量调大；苹果手机请把侧面的静音开关拨回来；点一下红色播放按钮。</td></tr>
-    <tr><td>微信里打不开</td><td>点页面右上角“···”，选“在浏览器中打开”。</td></tr>
-    <tr><td>想把内容保存下来</td><td>在浏览器里把这个网页“添加到收藏/书签”即可，不需要下载任何东西。</td></tr>
+    <tr><td>扫不出来</td><td>往后退一点，让二维码完整出现在取景框里；用手挡住反光再试。</td></tr>
+    <tr><td>打开很慢</td><td>山上信号弱时会慢一些。整个页面不到 1 MB，一般等几秒就能打开。</td></tr>
+    <tr><td>没有声音</td><td>把手机音量调大；苹果手机把侧面的静音开关拨回来；再点一次红色播放按钮。</td></tr>
+    <tr><td>微信里打不开</td><td>点页面右上角的“···”，选“在浏览器打开”。</td></tr>
+    <tr class="key"><td>谁的手机都打不开</td><td>可能是网站暂时访问不了。先换 WiFi 或 4G/5G 试一下；还不行就联系制作人，同时用下面的“离线版”给游客看。</td></tr>
+    <tr><td>游客想保存下来</td><td>在浏览器里“收藏”或“添加书签”就行，不用下载任何东西。</td></tr>
   </table>
 
-  <h2><span>5</span>想改内容或换网址</h2>
-  <p>文字、照片、录音都由制作小组维护，<b>联系下方联系人</b>即可，改完以后<b>立牌不用换</b>：网页地址不变，游客扫到的就是新内容。</p>
+  <h2><span>5</span>备用办法和修改</h2>
+  <div class="backup">
+    <div><b>没有信号时</b>请制作人把“离线演示版.html”发到工作人员手机上。图片和声音都在这一个文件里，用浏览器打开就能给游客看、给游客听。</div>
+    <div><b>在电脑或大屏幕上展示</b>用电脑打开下方网址，页面右边会自动出现二维码，观众直接扫屏幕上的码就行。</div>
+    <div><b>想改文字、换照片</b>联系制作人。改完以后<b style="display:inline">立牌不用换</b>：网址不变，游客扫到的就是新内容。</div>
+  </div>
 
   <footer>
-    <div><b>制作</b>：<span id="made"></span><br>现代通信工程专业学生寻访作品，史实以展馆陈列为准。</div>
-    <div style="text-align:right;white-space:nowrap"><b>联系人</b>：<span class="fill"></span><br><b>电话 / 微信</b>：<span class="fill"></span></div>
+    <div><b>网址</b>：<span id="url"></span><br><b>制作</b>：<span id="made"></span>。史实以展馆陈列为准。</div>
+    <div style="text-align:right;white-space:nowrap"><b>联系人</b>：<span class="fill" id="who"></span><br><b>电话 / 微信</b>：<span class="fill"></span></div>
   </footer>
 </div>
 
@@ -109,14 +144,18 @@ footer b{color:var(--ink)}
 <script>
 (function(){
   var C = window.CONTENT || {};
+  var q = new URLSearchParams(location.search);
   document.getElementById("made").textContent = (C.credits && C.credits.made) || "";
-  var url = new URLSearchParams(location.search).get("u") || C.PUBLIC_URL || "";
+  // 联系人默认空着手写；打印前可以在网址后面加 ?c=名字 填进去
+  if (q.get("c")) { var w = document.getElementById("who"); w.textContent = q.get("c"); w.style.borderBottomColor = "transparent"; w.style.minWidth = "0"; }
+  var url = q.get("u") || C.PUBLIC_URL || "";
   if (!url) { try { url = localStorage.getItem("hy-url") || ""; } catch (e) {} }
+  document.getElementById("url").textContent = url ? url.replace(/^https?:\/\//, "") : "（上线后填入）";
   var box = document.getElementById("qr");
-  if (!url) { box.innerHTML = '<div class="empty">上线后<br>自动生成<br>二维码</div>'; document.getElementById("qrt").textContent = "（还没有网址）"; return; }
+  if (!url) { box.innerHTML = '<div class="empty">上线后<br>自动生成<br>二维码</div>'; return; }
   qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
-  var q = qrcode(0, "M"); q.addData(url); q.make();
-  box.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true, alt: url });
+  var code = qrcode(0, "M"); code.addData(url); code.make();
+  box.innerHTML = code.createSvgTag({ cellSize: 4, margin: 0, scalable: true, alt: url });
 })();
 </script>
 </body>
