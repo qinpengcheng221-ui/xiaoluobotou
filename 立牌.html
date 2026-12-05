@@ -93,8 +93,8 @@ body{background:#d9d4ca;font-family:var(--sans);color:var(--ink)}
   document.getElementById("site").textContent = C.site || "";
   document.getElementById("title").textContent = C.title || "";
   document.getElementById("who").innerHTML = (C.person || "") + "<span> · " + (C.nick || "") + "</span>";
-  document.getElementById("hook").textContent = "八个月大进了监狱，八岁时，他是牢房之间悄悄传递消息的“小交通”。";
-  document.getElementById("foot").textContent = (C.credits && C.credits.made || "").replace(/ · 第 __ 小组/, "") + " 制作";
+  document.getElementById("hook").textContent = "八个月大就进了监狱。因为年纪小，他常替难友们在牢房之间传递消息。";
+  document.getElementById("foot").textContent = (C.credits && C.credits.made) || "";
 
   var u = document.getElementById("u"), qr = document.getElementById("qr"), w = document.getElementById("w"), n = document.getElementById("n");
   var q = new URLSearchParams(location.search);
