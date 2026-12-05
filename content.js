@@ -13,7 +13,7 @@ window.CONTENT = {
   DRAFT: false,         // true 时，缺素材的地方显示“待采集”虚线框
 
   // 上线后的网址（GitHub Pages 等）。立牌.html 和 使用说明.html 会用它生成二维码。
-  PUBLIC_URL: "",
+  PUBLIC_URL: "https://qinpengcheng221-ui.github.io/xiaoluobotou/",
 
   site: "歌乐山 · 白公馆旧址",
   title: "八岁的交通员",
